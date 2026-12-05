@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="eg_js_reverse — 45 projects, 42 runnable, 3 docs-only" width="100%">
+  <img src="assets/banner.svg" alt="eg_js_reverse — 46 projects, 42 runnable, 4 docs-only" width="100%">
   <h1>JS 逆向复现集</h1>
   <p><strong>把 JS 逆向拆成可复现的最小链路</strong></p>
-  <p>加密入口 → 算法还原 → 离线验证 · 42 个可运行复现 + 3 个思路档案</p>
+  <p>加密入口 → 算法还原 → 离线验证 · 42 个可运行复现 + 4 个思路档案</p>
   <p>
-    <img src="https://img.shields.io/badge/projects-45-0ea5e9?style=flat-square" alt="45 projects">
+    <img src="https://img.shields.io/badge/projects-46-0ea5e9?style=flat-square" alt="46 projects">
     <img src="https://img.shields.io/badge/runnable-42-22c55e?style=flat-square" alt="42 runnable projects">
-    <img src="https://img.shields.io/badge/docs--only-3-94a3b8?style=flat-square" alt="3 docs-only projects">
+    <img src="https://img.shields.io/badge/docs--only-4-94a3b8?style=flat-square" alt="4 docs-only projects">
     <img src="https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square" alt="MIT license">
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
   </p>
@@ -49,7 +49,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 - **依赖克制**：Python 标准库优先，第三方 ≤ 2 个（见项目 README）
 - **可选备份路线**：`--node` / `--wasm` / `--live`，不进入默认主流程
 - **环境**：Python 3.10+；Windows 用 `py`，其他平台用 `python3`
-- **📄 文档型项目**（pro43 / pro44 / pro45）没有 `main.py`，直接阅读 README 与 ANALYSIS
+- **📄 文档型项目**（pro43 / pro44 / pro45 / pro46）没有 `main.py`，直接阅读 README 与 ANALYSIS
 
 ## 精选项目
 
@@ -66,7 +66,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 ## 完整索引
 
-> 45 个项目按技术类型分组：42 个可运行复现 + 3 个 📄 思路档案。点击分组展开；每个目录内都有独立 README。
+> 46 个项目按技术类型分组：42 个可运行复现 + 4 个 📄 思路档案。全部分组默认展开；每个目录内都有独立 README。
 
 ### 项目全景
 
@@ -75,12 +75,12 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 | 参数加密 | 20 | Crypto · 签名 · 请求/响应 |
 | 混淆还原 / 反调试 | 3 | AST · jsjiami · eval |
 | WAF 逆向 | 9 | 468/521 · Cookie · Turnstile · VM · 文档型 |
-| WASM / VM 保护 | 9 | JSVMP · h5st · XTEA |
+| WASM / VM 保护 | 10 | JSVMP · h5st · XTEA · HLS DRM |
 | 环境指纹 / 补环境 | 1 | ConstID |
 | 字体反爬 | 1 | WOFF · PUA |
 | 内容加密 | 2 | JS 包装 · 正文解密 |
 
-> 合计 **45 个目录**：**42 个可运行复现**（✅/⚠️/🔒）+ **3 个 📄 文档型思路档案**（pro43 / pro44 / pro45）。
+> 合计 **46 个目录**：**42 个可运行复现**（✅/⚠️/🔒）+ **4 个 📄 文档型思路档案**（pro43 / pro44 / pro45 / pro46）。
 
 <details open>
 <summary><strong>参数加密</strong> · 20 个项目</summary>
@@ -110,7 +110,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
+<details open>
 <summary><strong>混淆还原 / 反调试</strong> · 3 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
@@ -121,7 +121,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
+<details open>
 <summary><strong>WAF 逆向</strong> · 9 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
@@ -138,8 +138,8 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
-<summary><strong>WASM / VM 保护</strong> · 9 个项目</summary>
+<details open>
+<summary><strong>WASM / VM 保护</strong> · 10 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
 |------|---------|------|
@@ -152,10 +152,11 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 | [pro35 · 京东联盟 h5st](pro35_jd_union_h5st/) | 236KB stack VM + rev3/rev4 乱序 + seg8 编码 | ✅ 3/3 |
 | [pro36 · 抖音 a_bogus](pro36_douyin_abogus/) | SDK 字节码 VM + SM3 + RC4 变体 + 双字母表 | ✅ 3/3 |
 | [pro37 · 小红书 mns x3](pro37_xhs_mns_x3/) | JSVMP + 自定义 XTEA + F6 静态置换 | ✅ 4/4 |
+| [pro46 · CCTV 央视网 h5e](pro46_cctv_h5e_wasm/) | HLS 自定义 WASM 媒体加密：vmpTag 状态机 + 逐 NAL 解密；只写架构/信任边界/防御 | 📄 仅思路 |
 
 </details>
 
-<details>
+<details open>
 <summary><strong>环境指纹 / 补环境</strong> · 1 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
@@ -164,7 +165,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
+<details open>
 <summary><strong>字体反爬</strong> · 1 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
@@ -173,7 +174,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
+<details open>
 <summary><strong>内容加密</strong> · 2 个项目</summary>
 
 | 项目 | 技术看点 | 验证 |
@@ -226,7 +227,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 ## 归档与第三方
 
-<details>
+<details open>
 <summary><strong>经典归档迁移</strong> · 8 个项目</summary>
 
 `经典 不开源/` 下 8 个实战项目已整理进本仓库：5 个新站点 + 3 个同站点升级。迁移范围为纯算法复现、≥3 组样例与核心参考脚本；完整工具链、全部 SDK 与抓包原始数据不迁移。
@@ -244,7 +245,7 @@ cd pro42_safeline_challenge && py main.py --wasm     # Windows
 
 </details>
 
-<details>
+<details open>
 <summary><strong>第三方文件与版权</strong> · 12 项</summary>
 
 以下文件版权归原始权利人所有，仅以学习与研究目的归档；如需商用或二次分发，请自行获取授权。完整说明见 [LICENSE](LICENSE)。

@@ -47,3 +47,4 @@ python main.py
 - 失效风险：key `3000176000...` 与置换表如被服务端更新，需重新抓挑战页；405 挑战频发时是触发设备指纹，需等待约 10 分钟
 - 坑：挑战页提取 `arg1` 用正则 `var arg1='(.*?)';` 注意**只匹配小写 var**（混淆代码里 `arg1` 是明文字符串）；`__RequestVerificationToken` 每页变化需从响应 HTML 的 `<input name="__RequestVerificationToken">` 刷新；下载 PDF 需要登录 cookie，未做
 - 坑：`arg1` 全大写、`unsbox` 保留大小写、`hexXor` 的 `toString(16)` 输出**小写**——生成的 `acw_sc__v2` 一律小写；若做逆变换自洽验证需统一大小写再比较
+- 关联：阿里云 WAF `acw_sc__v2` **新格式**（50 hex `arg1`、带前缀与随机尾段的 61 字符 cookie）见 [pro47 · 广告门](../pro47_adquan_acw_v2/)
